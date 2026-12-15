@@ -21,6 +21,7 @@ class FormFlowConfig {
     this.uid,
     this.uidSignature,
     this.variant,
+    this.experimentId,
     this.locale,
     this.hidden = const {},
     this.prefill = const {},
@@ -43,6 +44,9 @@ class FormFlowConfig {
   /// HMAC of [uid] computed on YOUR server. Never sign in the app.
   final String? uidSignature;
   final String? variant;
+
+  /// The experimentId decide returned with [variant]; sent as `xp` so a test with `exposeAt` records its exposure from the step events.
+  final String? experimentId;
   final String? locale;
   final Map<String, String> hidden;
   final Map<String, String> prefill;
@@ -61,12 +65,13 @@ class FormFlowConfig {
   final bool showClose;
   final Duration timeout;
 
-  FormFlowConfig copyWith({String? slug, String? variant}) => FormFlowConfig(
+  FormFlowConfig copyWith({String? slug, String? variant, String? experimentId}) => FormFlowConfig(
     baseUrl: baseUrl,
     slug: slug ?? this.slug,
     uid: uid,
     uidSignature: uidSignature,
     variant: variant ?? this.variant,
+    experimentId: experimentId ?? this.experimentId,
     locale: locale,
     hidden: hidden,
     prefill: prefill,
@@ -108,6 +113,11 @@ class FormFlowConfig {
       q.add('uid_sig=${_e(uidSignature!)}');
     if (variant != null && variant!.isNotEmpty)
       q.add('variant=${_e(variant!)}');
+    if (variant != null &&
+        variant!.isNotEmpty &&
+        experimentId != null &&
+        experimentId!.isNotEmpty)
+      q.add('xp=${_e(experimentId!)}');
     if (locale != null && locale!.isNotEmpty) q.add('lang=${_e(locale!)}');
     if (includeAnswers) q.add('answers=1');
     if (showClose) q.add('close=1');

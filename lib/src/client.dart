@@ -57,7 +57,7 @@ class FormFlowDecision {
 
   /// A config for this decision, or null when the flow must be skipped (holdout, completed, no match).
   FormFlowConfig? config(FormFlowConfig base) => show && slug != null
-      ? base.copyWith(slug: slug, variant: variantId)
+      ? base.copyWith(slug: slug, variant: variantId, experimentId: experimentId)
       : null;
 }
 
